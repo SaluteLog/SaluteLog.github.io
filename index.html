@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SaluteLog | Diari Clinici Privacy-First</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .screenshot-stack {
+            position: relative;
+            height: 500px;
+            width: 100%;
+        }
+        .screenshot-stack img {
+            position: absolute;
+            width: 240px;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease;
+        }
+        .screenshot-stack img:nth-child(1) { left: 0; top: 40px; z-index: 10; transform: rotate(-5deg); }
+        .screenshot-stack img:nth-child(2) { left: 50%; top: 0; transform: translateX(-50%); z-index: 20; }
+        .screenshot-stack img:nth-child(3) { right: 0; top: 40px; z-index: 10; transform: rotate(5deg); }
+
+        @media (max-width: 640px) {
+            .screenshot-stack img { width: 180px; }
+            .screenshot-stack { height: 400px; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "tertiary-fixed-dim": "#ffb596",
+                "primary": "#003c90",
+                "on-surface": "#191b22",
+                "on-secondary-fixed": "#061a3f",
+                "secondary-container": "#becefd",
+                "primary-fixed": "#d9e2ff",
+                "on-primary-container": "#bcceff",
+                "secondary": "#4d5e86",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "inverse-surface": "#2e3037",
+                "tertiary-container": "#993900",
+                "on-error": "#ffffff",
+                "surface-variant": "#e1e2eb",
+                "error-container": "#ffdad6",
+                "surface-container-lowest": "#ffffff",
+                "surface": "#faf8ff",
+                "on-primary": "#ffffff",
+                "secondary-fixed-dim": "#b5c6f5",
+                "surface-container": "#ededf6",
+                "tertiary-fixed": "#ffdbcd",
+                "surface-tint": "#1d59c1",
+                "on-primary-fixed": "#001945",
+                "inverse-on-surface": "#f0f0f9",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed": "#360f00",
+                "surface-container-highest": "#e1e2eb",
+                "error": "#ba1a1a",
+                "surface-bright": "#faf8ff",
+                "secondary-fixed": "#d9e2ff",
+                "outline-variant": "#c3c6d5",
+                "primary-fixed-dim": "#b0c6ff",
+                "on-secondary-container": "#475780",
+                "tertiary": "#732900",
+                "on-tertiary-container": "#ffc0a7",
+                "on-primary-fixed-variant": "#00419c",
+                "surface-dim": "#d9d9e2",
+                "on-surface-variant": "#434653",
+                "outline": "#737784",
+                "on-error-container": "#93000a",
+                "on-secondary": "#ffffff",
+                "on-secondary-fixed-variant": "#35466d",
+                "on-background": "#191b22",
+                "primary-container": "#0f52ba",
+                "background": "#faf8ff",
+                "inverse-primary": "#b0c6ff",
+                "surface-container-low": "#f3f3fc",
+                "surface-container-high": "#e7e7f1"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "base": "8px",
+                "sm": "12px",
+                "xs": "4px",
+                "lg": "40px",
+                "container-max": "1200px",
+                "gutter": "20px",
+                "md": "24px",
+                "xl": "64px"
+              },
+              "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "title-lg": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "display": ["Inter"],
+                "caption": ["Inter"],
+                "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="bg-surface/90 backdrop-blur-md border-b border-outline-variant top-0 sticky z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-16">
+<div class="text-title-lg font-title-lg font-bold text-primary flex items-center gap-2">
+            SaluteLog
+        </div>
+<div class="hidden md:flex gap-md items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#fibrolog">FibroLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#emicranialog">EmicraniaLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#menopausalog">MenopausaLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#privacy">Privacy</a>
+</div>
+<a class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-80 transition-opacity active:scale-95" href="#fibrolog">
+            Download
+        </a>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-16 pb-24 md:pt-24 md:pb-32 px-gutter overflow-hidden">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div class="text-center md:text-left">
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-on-primary-fixed px-4 py-1.5 rounded-full mb-8">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="font-label-md text-label-md">Privacy locale al 100%</span>
+</div>
+<h1 class="font-display text-display mb-6 text-primary leading-tight">
+                    La tua salute, nelle tue mani. <span class="block text-secondary">In piena privacy.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                    Diari clinici specializzati per Fibromialgia, Emicrania e Menopausa. I tuoi dati restano solo sul tuo dispositivo, protetti dalla tecnologia più sicura.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<a class="bg-primary text-on-primary h-[48px] px-8 rounded-lg font-title-lg flex items-center justify-center hover:shadow-lg transition-all active:scale-95" href="#fibrolog">
+                        Scopri le App
+                    </a>
+<a class="border border-outline h-[48px] px-8 rounded-lg font-title-lg flex items-center justify-center text-primary hover:bg-surface-container transition-all active:scale-95" href="#privacy">
+                        Perché la Privacy?
+                    </a>
+</div>
+</div>
+<div class="relative mt-12 md:mt-0">
+<div class="absolute inset-0 bg-primary/5 rounded-[3rem] -rotate-3 scale-110 -z-10"></div>
+<img alt="SaluteLog Whale Illustration" class="w-full max-w-[500px] mx-auto rounded-[2rem] shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXZDj2tv_snVj274g7H83o6kXVdV6RW4XyCfnkkrgWv6MggWJH1CWaJq5IUj3Vv8oBrZKt_fPVUl1eQV_Z7lkBovdj3UkC0K8EHfj-DqBIG_KU8QI09MKm0-UTOOVO6QaJ2kxYGKuwsjBe2ygZoFSs5oGpndiophqLDeeyBp3Kk6bqjegeZZ0Ap3l34ABPtN4m95fw44FMOArlMAijPbBS02lYSG8uFP6gLNSwpmOjvxnr1PTZ64wacLu2LuiQozoMVHV9bKO2FuuY"/>
+</div>
+</div>
+</div>
+</header>
+<!-- App Section: FibroLog -->
+<section class="py-xl px-gutter bg-surface" id="fibrolog">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1">
+<div class="w-16 h-1 bg-[#2D6A4F] rounded-full mb-6"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">FibroLog</h2>
+<h3 class="font-title-lg text-title-lg text-[#2D6A4F] mb-6">Il compagno quotidiano per la Fibromialgia</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-outline-variant hover:border-[#2D6A4F] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[#2D6A4F]">body_system</span>
+<p class="font-label-md text-label-md">Mappatura zone dolore</p>
+</div>
+<div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-outline-variant hover:border-[#2D6A4F] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[#2D6A4F]">psychology</span>
+<p class="font-label-md text-label-md">Tracking Fibrofog</p>
+</div>
+<div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-outline-variant hover:border-[#2D6A4F] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[#2D6A4F]">trending_up</span>
+<p class="font-label-md text-label-md">Score FLARE</p>
+</div>
+<div class="flex items-start gap-3 p-4 bg-white rounded-xl border border-outline-variant hover:border-[#2D6A4F] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[#2D6A4F]">thermostat</span>
+<p class="font-label-md text-label-md">Correlazioni Meteo</p>
+</div>
+</div>
+<a class="bg-[#2D6A4F] text-white px-8 py-3 rounded-lg font-title-lg hover:opacity-90 transition-opacity w-full sm:w-auto inline-flex items-center justify-center" href="https://apps.apple.com/app/id6771745656" target="_blank" rel="noopener">
+                    Scarica FibroLog
+                </a>
+</div>
+<div class="order-1 md:order-2">
+<div class="screenshot-stack">
+<img alt="FibroLog Registration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXsimJmKpxZRMRzctlE2K-4bnsGLSGLZ7vScDH7qZSQQRV-CKZquTciKSgywerdoPvi_hj7-snd4bmf3GmEDKMQ3Gy5IAbTV7PJs3pNwTbcPJOXKefKuTvPk9G9MUU_Ug2_HFYAtG_yiNWxVtPey_cWFwt_OMp4EGTI92ljRGXkmoNvSM4dPRGlc9wj9MNYnqP2asrdDPxrgdymjmcZ8hdR65nos1JxwjY_E3pKxogRfvFG3TROIY7fkBR3hkxwjAj_0_5x5httI1F"/>
+<img alt="FibroLog Diary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEARzEN1ZA65mSKaXJzIroxZv6ckQplqVxKVvXdmfin6D4RNHa3wt2kAf39xrUfEFeULx-IrbA0I9e71c9GQXAMkJhG_6oR-sD17DSTlMkCjeWb4EZMq_AX1Vi8Y4oPI2Aq1VxpUkrEXXmJW90rKZAZFQt9rto-A8EgspniBkO2yd5UvCYlRX3HVdbpEtyl-K4qJmzvy0SK1QzSu256TKp80kWtf1aPpQNu6gWoXZ6dc2wwWqO6pdce0Sm2n_xyMLTidrFsmIpH9aP"/>
+<img alt="FibroLog Trends" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF45wURIR0Iw1d1S7ylIA7OenVzuQJ2h_8DzY0oYMC0QoCpgl09aOCeMCvmhtLqfcX00ZicrD4GYahopPysAndMRa7SiHUO3me6OfawZAm9mjUWLayIS_xWcrPSYxYA6DE6he4ZTKH6cZXCxynG2u19nqpLP3fgHJSML8vzVkggkWwxeTN7p_EbCmai8QojXmlCzQDM0-dJMM5x2R10Y1nKpdUKee_kAHUxpDytYBGLS_KlziPXO5x02-SFObUk0uqq2khP7ocF5jQ"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- App Section: EmicraniaLog -->
+<section class="py-xl px-gutter bg-surface-container-low" id="emicranialog">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div class="relative">
+<div class="screenshot-stack">
+<img alt="EmicraniaLog Attack Registration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZK4wSO5kzj2ZTn1md94Re8WZoMTEukHeihwkZRN9o2G-PQGGPiLiekhWrro8mnvGOJOAr4LQKMVmImI3ELr21qWh6fj8W3CvyLzhjvf6GYjxR04zX76aYTyKdPMe2YBAphOPE95QT4GnwRbAQJE5eGD1GkZzFY1w_hSxqny-mPhqRNw8wGJy0dpSDrFlKMQkiRPXJWBmiCQAM4x7FAUCUXPW5Mx8JzVB0Bfurv0rTKsfDO8aiS7KJSWKxJioonbc6FArVz3lgYwQO"/>
+<img alt="EmicraniaLog Diary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEARzEN1ZA65mSKaXJzIroxZv6ckQplqVxKVvXdmfin6D4RNHa3wt2kAf39xrUfEFeULx-IrbA0I9e71c9GQXAMkJhG_6oR-sD17DSTlMkCjeWb4EZMq_AX1Vi8Y4oPI2Aq1VxpUkrEXXmJW90rKZAZFQt9rto-A8EgspniBkO2yd5UvCYlRX3HVdbpEtyl-K4qJmzvy0SK1QzSu256TKp80kWtf1aPpQNu6gWoXZ6dc2wwWqO6pdce0Sm2n_xyMLTidrFsmIpH9aP"/>
+<img alt="EmicraniaLog Trends" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgLfp31FSqwh50Nrj2NqWlLNQEeZpXhsMAvyMrvnYY_ldHubhgZFUjk5na5Hxaj6ubhtE3cZ91cGs4IB-mZO9lZMwRHZkjuqwFHeqW793FJzocpDpd8YUC-vbHhSmpyzzRacSICZ9zXFuOxbgSqe4qHzpD-JG50M9t4IYT52PgCcVjiAhtq4KJt4jxLfkbkSVgbpvZBsqictOsFEYvd0esqTtfMqe8ZR2WDItvyUBxCyEjpDg34woon7XmTrpJFJfnnQBh7IuTrMm0"/>
+</div>
+</div>
+<div>
+<div class="w-16 h-1 bg-primary rounded-full mb-6"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">EmicraniaLog</h2>
+<h3 class="font-title-lg text-title-lg text-primary mb-6">Analisi scientifica dei tuoi attacchi</h3>
+<div class="space-y-4 mb-8">
+<div class="flex items-center gap-4 p-4 glass-card rounded-xl border-l-4 border-primary shadow-sm">
+<span class="material-symbols-outlined text-primary">neurology</span>
+<div>
+<h4 class="font-title-lg text-title-lg">Diario Attacchi Avanzato</h4>
+<p class="font-body-md text-on-surface-variant">Tracking Aura, nausea e intensità secondo standard IHS/OMS.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 glass-card rounded-xl border-l-4 border-primary shadow-sm">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<div>
+<h4 class="font-title-lg text-title-lg">Report Specialistici</h4>
+<p class="font-body-md text-on-surface-variant">Esporta report PDF dettagliati pronti per il tuo neurologo.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-4 glass-card rounded-xl border-l-4 border-primary shadow-sm">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<div>
+<h4 class="font-title-lg text-title-lg">Identificazione Trigger</h4>
+<p class="font-body-md text-on-surface-variant">Correlazione automatica tra abitudini e insorgenza del dolore.</p>
+</div>
+</div>
+</div>
+<a class="bg-primary text-on-primary px-8 py-3 rounded-lg font-title-lg hover:shadow-lg transition-all w-full sm:w-auto inline-flex items-center justify-center" href="https://apps.apple.com/app/id6775202242" target="_blank" rel="noopener">
+                    Scarica EmicraniaLog
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- App Section: MenopausaLog -->
+<section class="py-xl px-gutter bg-surface" id="menopausalog">
+<div class="max-w-container-max mx-auto">
+<div class="grid md:grid-cols-2 gap-xl items-center">
+<div class="order-2 md:order-1">
+<div class="w-16 h-1 bg-tertiary rounded-full mb-6"></div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">MenopausaLog</h2>
+<h3 class="font-title-lg text-title-lg text-tertiary mb-6">Serenità in una nuova fase della vita</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                    Gestisci la transizione con strumenti basati sulla scienza. Integrata con <strong class="text-on-surface">Apple Health</strong> per un monitoraggio olistico del benessere.
+                </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<div class="p-4 rounded-xl border border-tertiary/20 bg-tertiary-fixed/20 shadow-sm">
+<span class="material-symbols-outlined text-tertiary mb-2">restaurant</span>
+<h5 class="font-title-lg text-title-lg text-tertiary">AI Meal Analysis</h5>
+<p class="font-caption text-caption text-on-surface-variant">Analisi nutrizionale locale per gestire i sintomi.</p>
+</div>
+<div class="p-4 rounded-xl border border-tertiary/20 bg-tertiary-fixed/20 shadow-sm">
+<span class="material-symbols-outlined text-tertiary mb-2">vital_signs</span>
+<h5 class="font-title-lg text-title-lg text-tertiary">Dashboard Olistica</h5>
+<p class="font-caption text-caption text-on-surface-variant">Visione completa di sonno, umore e sintomi fisici.</p>
+</div>
+</div>
+<a class="bg-tertiary text-white px-8 py-3 rounded-lg font-title-lg hover:shadow-md transition-shadow w-full sm:w-auto inline-flex items-center justify-center" href="https://apps.apple.com/app/id6776585529" target="_blank" rel="noopener">
+                    Scarica MenopausaLog
+                </a>
+</div>
+<div class="order-1 md:order-2">
+<div class="screenshot-stack">
+<img alt="MenopausaLog Dashboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRItu-Yn65aLd42Mo1IpSZikSgUtkqKU6neiskcUI4Rs8NM3C4rQcQ0C-h017KMJjhAhO0C8DrMDrQFmeeY9jGDU0Ucs_JjZTJsKFuzczQnpf-zJx5ykGnxf_4jmFtQckS9_KXOUHyJRu03IUfql_wBh8dzh1QpGLiAnlfy0gm7K3GPlsUCVpbeceY4ljhQoVlMFH27oJ-GsLdcPUIsJZJ98yjavf6WZoQkbJbw79-BXEEiUQatgfZ-X5zMMJUmnIveQpheaOCo35O"/>
+<img alt="MenopausaLog Diary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfSeepX40TDQLeVXSvFvdteyYqu4awPew6oxo3OHIFpEFdUTyKgYXYQ76YrEmOW-FQ8wVSXBvL4GoMGHmXQtLrg9XqPbYAKCl-h8F6rBHuDoDGpigQaj5l9AMEEmKtZH2Z2L-9BKCJibiY8ym-kuccmiTxnlj8dFI42c3xseURccniNpG0wcLgI_xBmuc1gexWtsW4W2NcSj3czTRFxZOG7-T0u-9aKlOQaGWBvVdJ20-SXZFDiBisytTGry-ptWxbjDVA0KpmmtZ7"/>
+<img alt="MenopausaLog AI Meals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDU-IHqDvmjj0zAwO77xQZtgiM4pcr3CPFb4wu-UYzOa54gAZde5fas0J8HvvfSckyVFs39V3mNnVBq0MF1_8a5czXlARkw_SwlUkpa4iuHYy4uy8_-iHEZF-OYiApIUQxhM2aM99C_3vN9TpaAGpdwib9tMjLfVhFt-XLMkNYMVQRMT_VrGNsn1vEutkMrAe8KoghJ4Fi7cz-2xy7pKDdg8PdmH9ABu7uJa6MSXXEKXgb2JM5PtSfMRb_UkM0LO7F4CsF62lGpc0E"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust & Privacy Section -->
+<section class="py-xl px-gutter bg-primary text-on-primary relative overflow-hidden" id="privacy">
+<div class="max-w-container-max mx-auto text-center relative z-10">
+<div class="flex justify-center mb-12">
+<div class="relative group">
+<div class="absolute -inset-4 bg-white/10 rounded-full blur-xl group-hover:bg-white/20 transition-all"></div>
+<img alt="Privacy Permission Dialog" class="w-full max-w-[280px] rounded-[2.5rem] shadow-2xl relative z-10 border-4 border-white/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLVyRx0C_WBMsaGzxegvmDUYIVhZdwLcqFosLLoALQPe60ZExw-pr09VModUEXwpE6HGnHNUXv3N-k67KkDLPd8Yxubl2kcAly9lOQzbTs3Q1z8qZGf9ltl4tGo0mF4uYIW4xCB1peDPSd1AZWOto4qpV-cd-fKlk-JL_op6qiLSfybpBdjy-qhF0_2XGnbgjDeGufvZgogLEo0AFmyq9-ZXAD3q3Wug8Y9G5U8v6Z7k-4_uozoiYMsskeIH16K5_Hi5Ot-SBT4sR2"/>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Privacy by Design</h2>
+<p class="font-body-lg text-body-lg mb-12 max-w-2xl mx-auto text-primary-fixed">
+            SaluteLog nasce per proteggerti: non c'è cloud, non c'è server. Le tue informazioni sensibili non lasciano mai il tuo telefono.
+        </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+<div class="p-8 bg-on-primary/10 rounded-2xl border border-on-primary/20 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[40px] mb-4">no_accounts</span>
+<h4 class="font-title-lg text-title-lg mb-2">Zero Account</h4>
+<p class="font-body-md opacity-80">Non chiediamo email né password. Inizi a monitorare la tua salute istantaneamente.</p>
+</div>
+<div class="p-8 bg-on-primary/10 rounded-2xl border border-on-primary/20 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[40px] mb-4">database_off</span>
+<h4 class="font-title-lg text-title-lg mb-2">Dati Locali</h4>
+<p class="font-body-md opacity-80">Database criptato locale. Solo tu puoi accedere ai tuoi dati sul tuo dispositivo.</p>
+</div>
+<div class="p-8 bg-on-primary/10 rounded-2xl border border-on-primary/20 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[40px] mb-4">security</span>
+<h4 class="font-title-lg text-title-lg mb-2">Controllo Totale</h4>
+<p class="font-body-md opacity-80">Sei tu il proprietario dei tuoi dati. Esporta in CSV o PDF quando vuoi.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Scientific Rigor -->
+<section class="py-xl px-gutter bg-surface-container-highest">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center justify-between gap-md">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-[48px] text-primary">school</span>
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Rigore Scientifico</h4>
+<p class="font-body-md text-on-surface-variant">Parametri clinici validati basati su linee guida OMS, IHS e ACR.</p>
+</div>
+</div>
+<div class="flex gap-8 grayscale opacity-60 font-bold text-headline-md">
+<span>OMS</span>
+<span>IHS</span>
+<span>ACR</span>
+</div>
+</div>
+</section>
+<!-- Chi siamo -->
+<section class="py-xl px-gutter bg-surface" id="chi-siamo">
+<div class="max-w-container-max mx-auto max-w-2xl text-center">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Chi siamo</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Ciao, sono Antonio Manca. Sono un insegnante, non un'azienda: ho creato SaluteLog perché alcune persone a cui voglio bene convivono ogni giorno con fibromialgia, emicrania e menopausa, e mi sono accorto di quanto sia utile avere uno strumento semplice per tenere traccia dei sintomi, capirne eventuali cause scatenanti e condividerli con il medico. Per questo ogni app è pensata per essere il più semplice, onesta e rispettosa della privacy possibile: i tuoi dati restano sul tuo dispositivo.
+        </p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-container-max mx-auto py-xl px-gutter">
+<div class="flex flex-col md:flex-row justify-between items-start gap-xl">
+<div class="flex flex-col gap-4">
+<div class="text-headline-md font-headline-md text-primary">SaluteLog</div>
+<p class="font-caption text-caption text-on-surface-variant max-w-sm">
+                    © 2024 SaluteLog. Tutti i dati clinici rimangono criptati sul tuo dispositivo locale. L'app non sostituisce il parere medico professionale.
+                </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+<div class="flex flex-col gap-3">
+<span class="font-label-md font-bold text-on-surface">Prodotti</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#fibrolog">FibroLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#emicranialog">EmicraniaLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#menopausalog">MenopausaLog</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-md font-bold text-on-surface">Risorse</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Fonti Scientifiche</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Termini d'uso</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-md font-bold text-on-surface">Supporto</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Contatti</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">FAQ</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body></html>
