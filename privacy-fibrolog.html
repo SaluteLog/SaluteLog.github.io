@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Policy FibroLog | SaluteLog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#003c90",
+                "on-surface": "#191b22",
+                "surface": "#faf8ff",
+                "surface-container-low": "#f3f3fc",
+                "on-surface-variant": "#434653",
+                "outline-variant": "#c3c6d5",
+                "background": "#faf8ff"
+              },
+              "spacing": {
+                "container-max": "1200px",
+                "gutter": "20px",
+                "md": "24px",
+                "xl": "64px"
+              },
+              "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "title-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "caption": ["Inter"]
+              },
+              "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<nav class="bg-surface/90 backdrop-blur-md border-b border-outline-variant top-0 sticky z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-16">
+<a class="text-title-lg font-title-lg font-bold text-primary flex items-center gap-2" href="index.html">SaluteLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="index.html">← Torna alla home</a>
+</div>
+</nav>
+<main class="px-gutter py-xl">
+<div class="max-w-2xl mx-auto">
+
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Privacy Policy</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-1">Applicabile a FibroLog, EmicraniaLog e MenopausaLog</p>
+<p class="font-caption text-caption text-on-surface-variant mb-8">Ultimo aggiornamento: 3 agosto 2026</p>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+Antonio Manca ha creato le applicazioni della suite SaluteLog (FibroLog, EmicraniaLog, MenopausaLog)
+come app freemium per la gestione del diario sintomi. Questa pagina spiega quali dati vengono
+trattati, come e cosa puoi farci.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Dati salvati localmente sul dispositivo</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Tutte le informazioni inserite nell'app — sintomi, terapie, pasti, note, grafici — sono salvate
+<strong>esclusivamente sul tuo dispositivo</strong> in un database locale (SQLite su Android,
+SwiftData su iOS). Non vengono trasmesse a server esterni senza la tua esplicita richiesta.
+Comprendono: registrazioni sintomi, registro pasti e terapie, profilo sanitario (età, peso,
+altezza, diagnosi, allergie, intolleranze, farmaci e integratori abituali), impostazioni e
+preferenze dell'app, stato dell'abbonamento.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Non è richiesta alcuna registrazione: non creiamo account, non chiediamo email e non abbiamo un
+database di utenti.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Dati inviati per le analisi AI (solo funzionalità Pro)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Quando utilizzi le funzionalità di analisi AI, le informazioni vengono inviate in modo sicuro a un
+server proxy dedicato (Supabase) che le trasmette a OpenAI per l'elaborazione. Questo include
+descrizioni testuali (pasti, sintomi) o fotografie, e dati aggregati sulle tue registrazioni
+recenti, senza nome né identificatori personali. Questi dati non vengono conservati oltre il tempo
+necessario all'elaborazione e non vengono usati per addestrare modelli.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Dati raccolti tramite i permessi del dispositivo</h2>
+<ul class="list-disc pl-6 font-body-md text-body-md text-on-surface-variant mb-4 space-y-3">
+<li><strong>Posizione</strong> (facoltativa): usata solo, al momento della registrazione, per ottenere
+le condizioni meteo della tua zona (temperatura, umidità, pressione), che l'app confronta con i
+sintomi. Le coordinate vengono inviate al servizio meteo per la singola richiesta e non vengono
+memorizzate. Se neghi il permesso puoi indicare a mano la città, oppure fare a meno del meteo:
+l'app funziona lo stesso.</li>
+<li><strong>Microfono</strong> (facoltativo): usato solo mentre detti le note, per convertire la voce
+in testo tramite il riconoscimento vocale del sistema operativo. Nessuna registrazione audio viene
+salvata o inviata da noi.</li>
+<li><strong>Fotocamera e galleria</strong> (facoltative): usate solo per la foto del pasto che scegli
+di far analizzare dall'AI.</li>
+<li><strong>Health Connect / Salute</strong> (facoltativo): l'app legge le ore di sonno solo se lo
+chiedi esplicitamente con il pulsante "Importa", per compilare il campo del sonno. Non scriviamo
+nulla in Health Connect e non condividiamo questi dati con terze parti se non nell'analisi AI che
+tu richiedi.</li>
+</ul>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Tutti questi permessi sono facoltativi: negarli non impedisce di usare il diario.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Cancellazione dei tuoi dati</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Puoi cancellare in qualsiasi momento tutti i dati dell'app, da solo e senza doverci contattare:
+</p>
+<ol class="list-decimal pl-6 font-body-md text-body-md text-on-surface-variant mb-4 space-y-2">
+<li>apri l'app;</li>
+<li>vai nella scheda <strong>Profilo</strong> (in basso a destra), sezione <strong>Privacy e dati</strong>;</li>
+<li>tocca <strong>Elimina tutti i miei dati</strong> e conferma.</li>
+</ol>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+La cancellazione è immediata e definitiva e riguarda tutto ciò che l'app ha salvato: registrazioni
+dei sintomi, pasti, profilo sanitario, farmaci e integratori, e i report PDF generati. Poiché i dati
+risiedono solo sul tuo dispositivo, dopo questa operazione non ne esiste nessuna copia: né presso di
+noi né presso terzi. Anche la <strong>disinstallazione dell'app</strong> rimuove tutti i dati dal
+dispositivo.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+I dati inviati per le analisi AI non vengono conservati dopo l'elaborazione, quindi non resta nulla
+da cancellare a posteriori. Se desideri comunque una conferma scritta della cancellazione, o hai
+domande sui tuoi dati, scrivi a <a class="text-primary hover:underline" href="mailto:mirmecos@gmail.com">mirmecos@gmail.com</a>:
+rispondiamo entro 30 giorni.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Gli acquisti e gli abbonamenti sono gestiti da Apple e Google: la loro cancellazione e i relativi
+dati si gestiscono dal tuo account App Store o Google Play.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Acquisti in-app e abbonamenti</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Gli acquisti e gli abbonamenti Pro sono gestiti interamente dalle piattaforme di distribuzione
+(App Store di Apple su iOS, Google Play su Android). Non raccogliamo né conserviamo dati di pagamento.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Servizi di terze parti</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Le app utilizzano i seguenti servizi di terze parti: OpenAI (analisi AI, solo funzionalità Pro),
+Supabase (proxy sicuro per le chiamate API), OpenWeatherMap (dati meteo), App Store / Google Play
+(acquisti e abbonamenti). Non vendiamo i tuoi dati a nessuno e non facciamo pubblicità profilata.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Sicurezza e privacy dei minori</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Utilizziamo misure di sicurezza standard per proteggere i dati trasmessi (connessioni cifrate HTTPS).
+Questo servizio non è rivolto a persone di età inferiore ai 13 anni e non raccogliamo consapevolmente
+informazioni personali da bambini.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Modifiche a questa informativa</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Eventuali aggiornamenti verranno pubblicati su questa pagina, con la data di ultimo aggiornamento
+in cima.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Contattaci</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Per domande sulla Privacy Policy o sui tuoi dati:
+<a class="text-primary hover:underline" href="mailto:mirmecos@gmail.com">mirmecos@gmail.com</a>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Sviluppato da Antonio Manca — Sassari, Italia. Le app della suite SaluteLog sono strumenti di
+supporto personale e non sostituiscono il parere medico professionale.
+</p>
+
+</div>
+</main>
+<footer class="bg-surface-container-low border-t border-outline-variant mt-xl">
+<div class="max-w-container-max mx-auto py-md px-gutter text-center font-caption text-caption text-on-surface-variant">
+© 2026 SaluteLog. I dati clinici restano sul tuo dispositivo. L'app non sostituisce il parere medico professionale.
+</div>
+</footer>
+</body>
+</html>
