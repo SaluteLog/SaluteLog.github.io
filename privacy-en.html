@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Policy | SaluteLog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#003c90",
+                "on-surface": "#191b22",
+                "surface": "#faf8ff",
+                "surface-container-low": "#f3f3fc",
+                "on-surface-variant": "#434653",
+                "outline-variant": "#c3c6d5",
+                "background": "#faf8ff"
+              },
+              "spacing": {
+                "container-max": "1200px",
+                "gutter": "20px",
+                "md": "24px",
+                "xl": "64px"
+              },
+              "fontFamily": {
+                "body-lg": ["Inter"],
+                "label-md": ["Inter"],
+                "title-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "caption": ["Inter"]
+              },
+              "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<nav class="bg-surface/90 backdrop-blur-md border-b border-outline-variant top-0 sticky z-50">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-16">
+<a class="text-title-lg font-title-lg font-bold text-primary flex items-center gap-2" href="index.html">SaluteLog</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="index.html">← Back to home</a>
+</div>
+</nav>
+<main class="px-gutter py-xl">
+<div class="max-w-2xl mx-auto">
+
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Privacy Policy</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-1">Applies to FibroLog, EmicraniaLog and MenopausaLog</p>
+<p class="font-caption text-caption text-on-surface-variant mb-8">Last updated: 24 August 2026 &middot; <a class="text-primary hover:underline" href="privacy-fibrolog.html">Italiano</a></p>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+Antonio Manca created the apps in the SaluteLog suite (FibroLog, EmicraniaLog, MenopausaLog) as
+freemium symptom-diary apps. This page explains what data is handled, how, and what you can do
+about it.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Data stored locally on your device</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Everything you enter in the app — symptoms, treatments, meals, notes, charts — is stored
+<strong>on your device only</strong>, in a local database (SQLite on Android, SwiftData on iOS).
+It is not sent to any external server unless you explicitly ask for it. This includes: symptom
+entries, meal and treatment logs, health profile (age, weight, height, diagnoses, allergies,
+intolerances, regular medication and supplements), app settings and preferences, and subscription
+status.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+No sign-up is required: we do not create accounts, we do not ask for your email address, and we
+keep no user database.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Data sent for AI analysis (Pro features only)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+When you use the AI analysis features, the information is sent securely to a dedicated proxy server
+(Supabase), which forwards it to OpenAI for processing. This includes text descriptions (meals,
+symptoms) or photographs, and aggregated data about your recent entries, with no name and no
+personal identifiers. This data is not kept beyond the time needed to process it and is not used to
+train models.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Data collected through device permissions</h2>
+<ul class="list-disc pl-6 font-body-md text-body-md text-on-surface-variant mb-4 space-y-3">
+<li><strong>Location</strong> (optional): used only, at the moment you make an entry, to fetch the
+weather where you are (temperature, humidity, pressure), which the app compares with your symptoms.
+The coordinates are sent to the weather service for that single request and are not stored. If you
+deny the permission you can type your city instead, or do without the weather altogether: the app
+works either way.</li>
+<li><strong>Microphone</strong> (optional): used only while you dictate notes, to turn speech into
+text through the operating system's own speech recognition. We neither store nor send any audio
+recording.</li>
+<li><strong>Camera and photo library</strong> (optional): used only for the meal photo you choose to
+have analysed by the AI.</li>
+<li><strong>Health Connect / Health</strong> (optional): the app reads your hours of sleep only when
+you explicitly ask it to with the "Import" button, to fill in the sleep field. We write nothing back
+to Health Connect and we do not share this data with third parties, except within the AI analysis
+you request yourself.</li>
+</ul>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+All of these permissions are optional: denying them does not stop you from using the diary.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Deleting your data</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+You can delete all of the app's data at any time, on your own and without contacting us. The path
+differs from app to app:
+</p>
+<ul class="list-disc pl-6 font-body-md text-body-md text-on-surface-variant mb-4 space-y-2">
+<li><strong>FibroLog for Android</strong>: the <strong>Profile</strong> tab (bottom right),
+<strong>Privacy and data</strong> section, then <strong>Delete all my data</strong>.</li>
+<li><strong>EmicraniaLog for iPhone</strong>: the <strong>gear</strong> icon at the top right,
+<strong>Privacy and data</strong> section, then <strong>Delete all my data</strong>.</li>
+<li><strong>FibroLog and MenopausaLog for iPhone</strong>: complete deletion happens by
+<strong>uninstalling the app</strong>. Since there are no accounts and no copies on our servers,
+uninstalling leaves no data anywhere.</li>
+</ul>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Deletion is immediate and permanent, and covers everything the app has saved: symptom entries,
+meals, health profile, medication and supplements, and the PDF reports generated. Because the data
+lives only on your device, once this is done no copy of it exists: not with us, not with anyone
+else. <strong>Uninstalling the app</strong> also removes all data from the device.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Data sent for AI analysis is not kept after processing, so there is nothing left to delete
+afterwards. If you would still like written confirmation of the deletion, or have questions about
+your data, write to <a class="text-primary hover:underline" href="mailto:mirmecos@gmail.com">mirmecos@gmail.com</a>:
+we reply within 30 days.
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Purchases and subscriptions are handled by Apple and Google: cancelling them, and the data attached
+to them, is managed from your App Store or Google Play account.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">In-app purchases and subscriptions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Pro purchases and subscriptions are handled entirely by the distribution platforms (Apple's App
+Store on iOS, Google Play on Android). We neither collect nor store payment details.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Third-party services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+The apps use the following third-party services: OpenAI (AI analysis, Pro features only), Supabase
+(secure proxy for API calls), Open-Meteo (weather data), App Store / Google Play (purchases and
+subscriptions). We do not sell your data to anyone and we do not run targeted advertising.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Security and children's privacy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+We use standard security measures to protect data in transit (encrypted HTTPS connections). This
+service is not directed at anyone under 13, and we do not knowingly collect personal information
+from children.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Changes to this policy</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Any updates will be published on this page, with the date of the last update at the top.
+</p>
+
+<h2 class="font-title-lg text-title-lg text-primary mt-8 mb-3">Contact us</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+For questions about this Privacy Policy or about your data:
+<a class="text-primary hover:underline" href="mailto:mirmecos@gmail.com">mirmecos@gmail.com</a>
+</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+Developed by Antonio Manca — Sassari, Italy. The SaluteLog apps are personal support tools and do
+not replace professional medical advice.
+</p>
+
+</div>
+</main>
+<footer class="bg-surface-container-low border-t border-outline-variant mt-xl">
+<div class="max-w-container-max mx-auto py-md px-gutter text-center font-caption text-caption text-on-surface-variant">
+© 2026 SaluteLog. Your clinical data stays on your device. The app does not replace professional medical advice.
+</div>
+</footer>
+</body>
+</html>
